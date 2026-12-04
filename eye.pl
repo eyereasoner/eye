@@ -25,7 +25,7 @@
 :- catch(use_module(library(process)), _, true).
 :- catch(use_module(library(http/http_open)), _, true).
 
-version_info('EYE v11.24.8 (2026-09-07)').
+version_info('EYE v11.24.9 (2026-12-04)').
 
 license_info('MIT License
 
@@ -5667,7 +5667,7 @@ djiti_fact('<http://www.w3.org/2000/10/swap/log#implies>'(A, B), C) :-
     ),
     (   conj_list(B, D)
     ->  true
-    ;   D = B
+    ;   D = []
     ),
     forall(
         member(E, D),
@@ -5721,7 +5721,7 @@ djiti_fact((B :+ A), C) :-
     ),
     (   conj_list(B, D)
     ->  true
-    ;   D = B
+    ;   D = []
     ),
     forall(
         member(E, D),
