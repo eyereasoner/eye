@@ -25,7 +25,7 @@
 :- catch(use_module(library(process)), _, true).
 :- catch(use_module(library(http/http_open)), _, true).
 
-version_info('EYE v11.24.9 (2026-12-04)').
+version_info('EYE v11.24.10 (2026-12-11)').
 
 license_info('MIT License
 
