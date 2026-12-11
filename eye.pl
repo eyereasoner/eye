@@ -442,7 +442,8 @@ gre(Argus) :-
     (   flag('skolem-genid', Genid)
     ->  true
     ;   uuid(Genid),
-        assertz(flag('skolem-genid', Genid))
+        assertz(flag('skolem-genid', Genid)),
+        assertz(flag('skolem-genid-generated'))
     ),
     atomic_list_concat(['https://eyereasoner.github.io/.well-known/genid/', Genid, '#'], Sns),
     nb_setval(var_ns, Sns),
@@ -516,6 +517,12 @@ gre(Argus) :-
         retractall(flag(quiet)),
         retractall(flag(image, _)),
         assertz(flag('quantify', Sns)),
+        % each run of the image makes its own genid, so that only the
+        % image's own nodes are quantified and --no-qvars names the others
+        (   retract(flag('skolem-genid-generated'))
+        ->  retractall(flag('skolem-genid', _))
+        ;   true
+        ),
         retractall(input_statements(_)),
         assertz(input_statements(SC)),
         reset_gensym,
