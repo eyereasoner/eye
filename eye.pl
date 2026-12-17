@@ -25,7 +25,7 @@
 :- catch(use_module(library(process)), _, true).
 :- catch(use_module(library(http/http_open)), _, true).
 
-version_info('EYE v11.24.10 (2026-12-11)').
+version_info('EYE v11.24.11 (2026-12-17)').
 
 license_info('MIT License
 
@@ -5312,6 +5312,7 @@ eam(Recursion) :-
         ;   true
         ),
         ignore(Prem = true),
+        \+grounded_premise(Prem),
         (   flag(nope),
             \+flag('rule-histogram')
         ->  true
@@ -5469,6 +5470,32 @@ eam(Recursion) :-
         exogen,
         eam(Recursion)
     ).
+
+% With --pass-all-ground the variables of a rule are constants, so that a rule
+% with such constants in its premise is data to output and not a rule to run
+grounded_premise(Prem) :-
+    flag('pass-all-ground'),
+    nb_getval(var_ns, Sns),
+    (   Prefix = Sns
+    ;   flag(quantify, Prefix)
+    ;   Prefix = 'http://www.w3.org/2000/10/swap/var#'
+    ),
+    atom_concat('<', Prefix, Start),
+    has_atom_prefix(Prem, Start),
+    !.
+
+has_atom_prefix(Term, Start) :-
+    atom(Term),
+    !,
+    sub_atom(Term, 0, _, _, Start).
+has_atom_prefix(Term, Start) :-
+    compound(Term),
+    (   compound_name_arity(Term, Name, _),
+        has_atom_prefix(Name, Start)
+    ;   arg(_, Term, Arg),
+        has_atom_prefix(Arg, Start)
+    ),
+    !.
 
 astep(A, B, Cd, Cn, Rule) :-        % astep(Source, Premise, Conclusion, Conclusion_unique, Rule)
     (   Cn = (Dn, En)

@@ -50,7 +50,7 @@ or, one of the more advanced queries:
 
 - `--entail <rdf-graph>` : output true if RDF graph is entailed
 - `--not-entail <rdf-graph>` : output true if RDF graph is not entailed
-- `--pass-all-ground` : ground the rules and run `--pass-all`
+- `--pass-all-ground` : ground the rules and run `--pass-all`; a rule whose premise contains grounded variables or blank nodes is output but not run
 
 Using one of the flags above these are all valid EYE commands:
 
