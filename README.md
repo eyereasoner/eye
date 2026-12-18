@@ -54,6 +54,41 @@ $ eye --nope --quiet --pass socrates.n3
 :Human rdfs:subClassOf :Mortal.
 ``` 
 
+## Known limitations
+
+### Backward rules with a variable predicate in the conclusion
+
+EYE translates a triple pattern with a constant predicate, such as `?s :p ?o`, into a different internal goal than a pattern with a variable predicate, such as `?s ?p ?o`.
+As a consequence, a backward rule whose conclusion has a **variable predicate** is only used when it is called with a variable predicate.
+A call with a constant predicate will not find its results.
+
+For example, with
+
+```
+@prefix : <http://example.org/>.
+
+:name a :Derived.
+
+{ ?s ?p ?o } <= { ?p a :Derived. ?x :firstName ?s. ?x :lastName ?o. }.
+
+:p1 :firstName "Michel".
+:p1 :lastName "Schaffers".
+```
+
+the query `{ ?p log:equalTo :name. ?s ?p ?o } => { ... }` finds `"Michel" :name "Schaffers"`, but the query `{ ?s :name ?o } => { ... }` finds nothing.
+
+This differs from the [Notation3 semantics](https://w3c.github.io/N3/spec/) and cannot be fixed without fundamentally changing how EYE maps Notation3 to Prolog (see [issue #168](https://github.com/eyereasoner/eye/issues/168)).
+There are two workarounds:
+
+1. Call the backward rule with a variable predicate, as in the first query above.
+2. Let a forward rule generate a backward rule with a constant predicate in its conclusion. This needs no change in the queries:
+
+   ```
+   { ?p a :Derived } => { { ?s ?p ?o } <= { ?x :firstName ?s. ?x :lastName ?o. } }.
+   ```
+
+[eyeling](https://github.com/eyereasoner/eyeling) does not have this limitation.
+
 ## Tutorial and example scripts
 
 - [Eye command line arguments and flags](https://github.com/eyereasoner/eye/tree/master/documentation/command_line.md)
