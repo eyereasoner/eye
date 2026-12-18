@@ -87,7 +87,7 @@ There are two workarounds:
    { ?p a :Derived } => { { ?s ?p ?o } <= { ?x :firstName ?s. ?x :lastName ?o. } }.
    ```
 
-[eyeling](https://github.com/eyereasoner/eyeling) does not have this limitation.
+[eyemind](https://github.com/eyereasoner/eyemind) does not have this limitation.
 
 ## Tutorial and example scripts
 
